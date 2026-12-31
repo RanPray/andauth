@@ -10,8 +10,6 @@ workflows:
     max_build_duration: 30
     environment:
       xcode: latest
-      groups:
-        - github   # optional: holds GITHUB_TOKEN; remove this line if you don't create it
     scripts:
       - name: Install cmake & ninja
         script: |
