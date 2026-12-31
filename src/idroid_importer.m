@@ -77,6 +77,27 @@ static UIButton *IDroidMakeButton(NSString *title, UIColor *color) {
   return button;
 }
 
+static UIView *IDroidMakeCard(void) {
+  UIView *card = [[UIView alloc] init];
+  card.translatesAutoresizingMaskIntoConstraints = NO;
+  card.backgroundColor = [UIColor secondarySystemGroupedBackgroundColor];
+  card.layer.cornerRadius = 14;
+  card.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(16, 16, 16, 16);
+  return card;
+}
+
+// Pin a content view to a card's layout margins (same proven pattern as the status card).
+static void IDroidPinToCard(UIView *content, UIView *card) {
+  content.translatesAutoresizingMaskIntoConstraints = NO;
+  [card addSubview:content];
+  [NSLayoutConstraint activateConstraints:@[
+    [content.topAnchor constraintEqualToAnchor:card.layoutMarginsGuide.topAnchor],
+    [content.leadingAnchor constraintEqualToAnchor:card.layoutMarginsGuide.leadingAnchor],
+    [content.trailingAnchor constraintEqualToAnchor:card.layoutMarginsGuide.trailingAnchor],
+    [content.bottomAnchor constraintEqualToAnchor:card.layoutMarginsGuide.bottomAnchor],
+  ]];
+}
+
 static NSString *IDroidFormatByteCount(unsigned long long bytes) {
   if (bytes < 1024ull) {
     return [NSString stringWithFormat:@"%llu B", bytes];
@@ -809,6 +830,28 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
     [statusStack.trailingAnchor constraintEqualToAnchor:statusCard.layoutMarginsGuide.trailingAnchor],
     [statusStack.bottomAnchor constraintEqualToAnchor:statusCard.layoutMarginsGuide.bottomAnchor],
   ]];
+  // Hero header: app identity at a glance.
+  UIImageView *heroIcon = [[UIImageView alloc] initWithImage:
+      [UIImage systemImageNamed:@"person.badge.key.fill"]];
+  heroIcon.tintColor = [UIColor systemBlueColor];
+  heroIcon.contentMode = UIViewContentModeScaleAspectFit;
+  heroIcon.translatesAutoresizingMaskIntoConstraints = NO;
+  [heroIcon.heightAnchor constraintEqualToConstant:44].active = YES;
+  UILabel *heroTitle = IDroidMakeLabel(@"andauth",
+      [UIFont systemFontOfSize:28 weight:UIFontWeightBold], [UIColor labelColor]);
+  heroTitle.textAlignment = NSTextAlignmentCenter;
+  UILabel *heroSubtitle = IDroidMakeLabel(
+      IDroidText(@"Apple Account, iCloud and App Store for Androi"),
+      [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline], [UIColor secondaryLabelColor]);
+  heroSubtitle.textAlignment = NSTextAlignmentCenter;
+  UIStackView *hero = [[UIStackView alloc] initWithArrangedSubviews:@[heroIcon, heroTitle, heroSubtitle]];
+  hero.axis = UILayoutConstraintAxisVertical;
+  hero.alignment = UIStackViewAlignmentCenter;
+  hero.spacing = 6;
+  hero.translatesAutoresizingMaskIntoConstraints = NO;
+  [stack addArrangedSubview:hero];
+  [stack setCustomSpacing:20 afterView:hero];
+
   [stack addArrangedSubview:statusCard];
 
   self.chooseButton = IDroidMakeButton(IDroidText(@"Choose Authorization File"), [UIColor systemBlueColor]);
@@ -832,22 +875,25 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
   buttonRow.translatesAutoresizingMaskIntoConstraints = NO;
   [stack addArrangedSubview:buttonRow];
 
-  [stack addArrangedSubview:IDroidMakeLabel(IDroidText(@"iPhone-only apps"),
-                                            [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
-                                            [UIColor labelColor])];
+  UILabel *storeTitle = IDroidMakeLabel(IDroidText(@"iPhone-only apps"),
+      [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline], [UIColor labelColor]);
   self.storeStatusLabel = IDroidMakeLabel(@" ", [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote],
                                           [UIColor secondaryLabelColor]);
-  [stack addArrangedSubview:self.storeStatusLabel];
   self.storeSignInButton = IDroidMakeButton(IDroidText(@"Sign In to Download…"), [UIColor systemBlueColor]);
   [self.storeSignInButton addTarget:self
                              action:@selector(storeSignInTapped)
                    forControlEvents:UIControlEventTouchUpInside];
   [self.storeSignInButton.heightAnchor constraintEqualToConstant:44].active = YES;
-  [stack addArrangedSubview:self.storeSignInButton];
+  UIStackView *storeStack = [[UIStackView alloc]
+      initWithArrangedSubviews:@[storeTitle, self.storeStatusLabel, self.storeSignInButton]];
+  storeStack.axis = UILayoutConstraintAxisVertical;
+  storeStack.spacing = 10;
+  UIView *storeCard = IDroidMakeCard();
+  IDroidPinToCard(storeStack, storeCard);
+  [stack addArrangedSubview:storeCard];
 
   UILabel *helpTitle = IDroidMakeLabel(IDroidText(@"How to Get an Authorization"), [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
                                        [UIColor labelColor]);
-  [stack addArrangedSubview:helpTitle];
 
   NSString *help = [@[
     IDroidText(@"Use the same Apple Account that you download apps with."),
@@ -857,12 +903,16 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
   ] componentsJoinedByString:@"\n\n"];
   UILabel *helpLabel = IDroidMakeLabel(help, [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote],
                                        [UIColor secondaryLabelColor]);
-  [stack addArrangedSubview:helpLabel];
-
   UIButton *docsButton = IDroidMakeButton(IDroidText(@"View Instructions"), [UIColor systemBlueColor]);
   [docsButton addTarget:self action:@selector(openDocs) forControlEvents:UIControlEventTouchUpInside];
   [docsButton.heightAnchor constraintEqualToConstant:44].active = YES;
-  [stack addArrangedSubview:docsButton];
+  UIStackView *helpStack = [[UIStackView alloc]
+      initWithArrangedSubviews:@[helpTitle, helpLabel, docsButton]];
+  helpStack.axis = UILayoutConstraintAxisVertical;
+  helpStack.spacing = 12;
+  UIView *helpCard = IDroidMakeCard();
+  IDroidPinToCard(helpStack, helpCard);
+  [stack addArrangedSubview:helpCard];
 
   [self updateControls];
 }
