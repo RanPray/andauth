@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: "Create/update GitHub Release and publish to the APT repository (uncheck for build-only dry run)"
+        description: "Create/update GitHub Release (uncheck for build-only dry run)"
         type: boolean
-        default: true
+        default: false
       prerelease:
         description: "Mark GitHub Release as a prerelease"
         type: boolean
@@ -17,8 +17,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   build:
@@ -174,14 +172,3 @@ jobs:
               --generate-notes \
               $EXTRA_ARGS
           fi
-
-  publish-sileo:
-    needs: build
-    if: needs.build.outputs.should_publish == 'true'
-    uses: ./.github/workflows/sileo-repo.yml
-    with:
-      include_prereleases: ${{ inputs.prerelease || false }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
