@@ -3,8 +3,8 @@ Name: Androi Apple Auth
 Version: 0.1-beta
 Architecture: iphoneos-arm64
 Depends: ellekit (>= 1.2)
-Maintainer: weishu <twsxtd@gmail.com>
-Author: weishu
+Maintainer: CincauSegar
+Author: CincauSegar
 Section: System
 Homepage: https://github.com/RanPray/andauth
 SileoDepiction: https://ranpray.github.io/andauth/depiction/dev.idroid.ext.appleauth.json
