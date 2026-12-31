@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Render the pages of the repository website (https://iauth.cc) from site/.
+"""Render the pages of the repository website (https://ranpray.github.io/andauth) from site/.
 
 build_sileo_repo.py calls render_site() after it has written the APT index, so
 the version, size and SHA-256 on the pages always describe the newest package.
@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
-GITHUB = "https://github.com/tiann/iauth"
+GITHUB = "https://github.com/RanPray/andauth"
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z0-9_]+)\s*\}\}")
 VOID = {"br", "img", "hr", "input", "meta", "link", "source", "wbr"}
 
@@ -269,7 +269,7 @@ def render_site(
             "@type": "Person",
             "@id": f"{base}/#author",
             "name": "weishu",
-            "url": "https://github.com/tiann",
+            "url": "https://github.com/RanPray",
         }
         image = f"{base}/assets/og-{lang}.png"
         page_ld = {
@@ -291,12 +291,12 @@ def render_site(
         software = {
             "@type": "SoftwareApplication",
             "@id": f"{base}/#software",
-            "name": "iDroid Apple Auth",
+            "name": "Androi Apple Auth",
             "alternateName": ["iAuth", "dev.idroid.ext.appleauth"],
             "url": home_url,
             "description": langs[lang]["software_description"],
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "iOS 27.2.1 on iDroid",
+            "operatingSystem": "iOS 18.7.2 / 27.3 on Androi",
             "downloadUrl": common["roothide_url"],
             "releaseNotes": f"{GITHUB}/releases",
             "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -313,7 +313,7 @@ def render_site(
                 "@id": f"{base}/#site",
                 "url": f"{base}/",
                 "name": "iAuth",
-                "alternateName": "iDroid Apple Auth",
+                "alternateName": "Androi Apple Auth",
                 "inLanguage": [entry["hreflang"] for entry in langs.values()],
                 "publisher": {"@id": f"{base}/#author"},
             },

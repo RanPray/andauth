@@ -1,5 +1,5 @@
-title: 在 iDroid 上登录 Apple 账户和 iCloud（安卓手机）
-description: 在 iDroid 中登录 Apple 账户并通过双重认证的步骤，首次登录 iCloud 为什么比较慢，如何退出登录，以及登录一直失败时怎样重新开始。
+title: 在 Androi 上登录 Apple 账户和 iCloud（安卓手机）
+description: 在 Androi 中登录 Apple 账户并通过双重认证的步骤，首次登录 iCloud 为什么比较慢，如何退出登录，以及登录一直失败时怎样重新开始。
 heading: 登录 Apple 账户和 iCloud
 nav: 登录账户
 lede: 装好 iAuth 后，在 iOS 的“设置”里登录，步骤和 iPhone 上一样，包括输入双重认证的验证码。全程不需要 Mac。
@@ -7,7 +7,7 @@ updated: 2026-12-30
 ---
 <h2 id="before">开始之前</h2>
 <ul>
-<li>已经<a href="/zh/install/">安装 iAuth</a>，打开了插件注入，并在安装后重启过 iDroid。</li>
+<li>已经<a href="/zh/install/">安装 iAuth</a>，打开了插件注入，并在安装后重启过 Androi。</li>
 <li>能收到双重认证的验证码：把受信任的设备或手机号准备好。</li>
 <li>已连接 Wi-Fi，或者有约 55 MB 的流量可用。</li>
 <li>如果是新注册或从未开启过 iCloud 的 Apple 账户，建议先在浏览器登录一次 <a href="https://www.icloud.com/">icloud.com</a>（中国大陆账户为 <a href="https://www.icloud.com.cn/">icloud.com.cn</a>）并同意 iCloud 条款，避免遇到 <a href="/zh/troubleshooting/#unsupported-device">ICLOUD_UNSUPPORTED_DEVICE</a>。</li>
@@ -29,14 +29,14 @@ updated: 2026-12-30
 
 <section data-faq>
 <h2 id="mac-in-list">账户里为什么多了一台 Mac？</h2>
-<p>iAuth 向 Apple 登录时把这台手机标识为 Mac，所以登录提醒和账户的设备列表里可能会出现一台运行 macOS 26.6 的 Mac。如果它是你在 iDroid 上登录时出现的，那就是这台手机。</p>
+<p>iAuth 向 Apple 登录时把这台手机标识为 Mac，所以登录提醒和账户的设备列表里可能会出现一台运行 macOS 26.6 的 Mac。如果它是你在 Androi 上登录时出现的，那就是这台手机。</p>
 </section>
 
 <h2 id="app-store">登录 App Store</h2>
 <p>第一次在 App Store 里打开账户页或下载 App 时，可能会再要一次密码。这是正常的，商店有自己单独的登录状态。接下来请看<a href="/zh/app-store/">从 App Store 下载 App</a>。</p>
 
 <h2 id="sign-out">退出登录</h2>
-<p>打开<b>设置</b>，点你的名字，滑到底部，点<b>退出登录</b>。如果按钮是灰色的，并提示 iPhone 必须连接到互联网，请<a href="/zh/troubleshooting/#sign-out">更新 iDroid</a>。</p>
+<p>打开<b>设置</b>，点你的名字，滑到底部，点<b>退出登录</b>。如果按钮是灰色的，并提示 iPhone 必须连接到互联网，请<a href="/zh/troubleshooting/#sign-out">更新 Androi</a>。</p>
 
 <h2 id="reset">换一个设备身份重新开始</h2>
 <p>如果一直登录失败，可以删除 iAuth 保存的数据，之后它会以一台新设备的身份向 Apple 登录。</p>
@@ -48,5 +48,5 @@ updated: 2026-12-30
 <p>Rootless 环境运行：</p>
 <pre><code>rm -f /var/jb/var/db/idroid-auth/*</code></pre>
 <p>提示 <code>fairplay</code> 是一个目录，属于正常情况。</p></li>
-<li>在 iDroid 设置里点<b>关闭所有实例</b>，重新打开 iDroid，再登录。</li>
+<li>在 Androi 设置里点<b>关闭所有实例</b>，重新打开 Androi，再登录。</li>
 </ol>

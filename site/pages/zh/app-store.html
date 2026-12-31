@@ -1,13 +1,13 @@
-title: 在 iDroid 上使用 App Store：下载 App，解决“App 不兼容”
-description: 用 iAuth 在 iDroid 上从 App Store 下载 App，了解有些 App 为什么装上却打不开，解决 App Not Compatible（不兼容）提示，以及切换商店的国家或地区。
-heading: 在 iDroid 上从 App Store 下载 App
+title: 在 Androi 上使用 App Store：下载 App，解决“App 不兼容”
+description: 用 iAuth 在 Androi 上从 App Store 下载 App，了解有些 App 为什么装上却打不开，解决 App Not Compatible（不兼容）提示，以及切换商店的国家或地区。
+heading: 在 Androi 上从 App Store 下载 App
 nav: App Store
 lede: 搜索，点“获取”，输入密码。安装马上就能用；但大多数 App 要打开，还需要导入一次自己账户的授权。
 updated: 2026-12-27
 ---
 <h2 id="download">下载 App</h2>
 <ol class="steps">
-<li>在 iDroid 主屏幕上打开 <b>App Store</b>。</li>
+<li>在 Androi 主屏幕上打开 <b>App Store</b>。</li>
 <li>找到 App，点<b>获取</b>；以前下载过的点云朵按钮。</li>
 <li>按提示输入 Apple 账户密码。即使已经在“设置”里登录，商店也可能再问一次。</li>
 <li>等待下载完成，App 会出现在主屏幕上。</li>
@@ -15,7 +15,7 @@ updated: 2026-12-27
 
 <section data-faq>
 <h2 id="does-not-open">App 装上了，为什么打不开？</h2>
-<p>App Store 的 App 用 Apple 的 FairPlay 加密，只对下载它的账户有效。真 iPhone 靠专用硬件解密，iDroid 没有这种硬件。想打开它们，请<a href="/zh/encrypted-apps/">导入自己账户的授权</a>，然后重新安装 App。没有加密的 App 可以直接打开。</p>
+<p>App Store 的 App 用 Apple 的 FairPlay 加密，只对下载它的账户有效。真 iPhone 靠专用硬件解密，Androi 没有这种硬件。想打开它们，请<a href="/zh/encrypted-apps/">导入自己账户的授权</a>，然后重新安装 App。没有加密的 App 可以直接打开。</p>
 </section>
 
 <section data-faq>
@@ -24,7 +24,7 @@ updated: 2026-12-27
 <p>这个渠道有单独的登录状态，在 App Store 里输入密码时建立。如果更新后仍有这个提示，请在 App Store 中退出登录，重新登录后再下载。</p>
 </section>
 <h3 id="configurator">仍然提示不兼容：检查 Configurator 登录状态</h3>
-<p>在 iDroid 的 Safari 中打开 <code>http://127.0.0.1:6969/v1/configurator/status</code>。如果 <code>authenticated</code> 是 <code>false</code>，可能是 Apple 要求为这个渠道输入验证码。可以在终端里完成：</p>
+<p>在 Androi 的 Safari 中打开 <code>http://127.0.0.1:6969/v1/configurator/status</code>。如果 <code>authenticated</code> 是 <code>false</code>，可能是 Apple 要求为这个渠道输入验证码。可以在终端里完成：</p>
 <ol class="steps">
 <li>从 Irisin 安装终端（例如 NewTerm）和 <code>curl</code>，然后运行：
 <pre><code>curl --data @- -H 'Content-Type: application/json' http://127.0.0.1:6969/v1/configurator/auth</code></pre></li>

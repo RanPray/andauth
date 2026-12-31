@@ -293,14 +293,14 @@ def main() -> int:
     )
     parser.add_argument(
         "--base-url",
-        default="https://iauth.cc",
+        default="https://ranpray.github.io/andauth",
         help="Public HTTPS base URL of the repository",
     )
-    parser.add_argument("--origin", default="iDroid Apple Auth")
-    parser.add_argument("--label", default="iDroid Apple Auth")
+    parser.add_argument("--origin", default="Androi Apple Auth")
+    parser.add_argument("--label", default="Androi Apple Auth")
     parser.add_argument(
         "--description",
-        default="Official repository for dev.idroid.ext.appleauth (iDroid RootHide and rootless)",
+        default="Official repository for dev.idroid.ext.appleauth (Androi RootHide and rootless)",
     )
     args = parser.parse_args()
 

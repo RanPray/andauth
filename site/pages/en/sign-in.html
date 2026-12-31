@@ -1,5 +1,5 @@
-title: Sign in to Apple Account and iCloud on iDroid (Android)
-description: Sign in to an Apple Account with two-factor authentication on iDroid, what the first iCloud sign-in downloads, how to sign out, and how to start over.
+title: Sign in to Apple Account and iCloud on Androi (Android)
+description: Sign in to an Apple Account with two-factor authentication on Androi, what the first iCloud sign-in downloads, how to sign out, and how to start over.
 heading: Sign in to your Apple Account and iCloud
 nav: Sign in
 lede: With iAuth installed, you sign in through iOS Settings as on an iPhone, including the two-factor code. No Mac is involved.
@@ -7,7 +7,7 @@ updated: 2026-12-30
 ---
 <h2 id="before">Before you start</h2>
 <ul>
-<li>iAuth is <a href="/install/">installed</a>, tweak injection is on, and iDroid has been restarted since.</li>
+<li>iAuth is <a href="/install/">installed</a>, tweak injection is on, and Androi has been restarted since.</li>
 <li>You can receive your two-factor code: keep a trusted device or your trusted phone number at hand.</li>
 <li>You are on Wi-Fi, or can spare about 55 MB of mobile data.</li>
 <li>If the Apple Account is new or has never used iCloud before, sign in once at <a href="https://www.icloud.com/">icloud.com</a> (or <a href="https://www.icloud.com.cn/">icloud.com.cn</a> for mainland China accounts) and accept the iCloud terms first to avoid <a href="/troubleshooting/#unsupported-device">ICLOUD_UNSUPPORTED_DEVICE</a>.</li>
@@ -29,14 +29,14 @@ updated: 2026-12-30
 
 <section data-faq>
 <h2 id="mac-in-list">Why does my account show a new Mac?</h2>
-<p>iAuth identifies the phone to Apple as a Mac, so Apple's sign-in alert and your account's device list can show a Mac running macOS 26.6. If it appeared when you signed in on iDroid, it is this phone.</p>
+<p>iAuth identifies the phone to Apple as a Mac, so Apple's sign-in alert and your account's device list can show a Mac running macOS 26.6. If it appeared when you signed in on Androi, it is this phone.</p>
 </section>
 
 <h2 id="app-store">Sign in to the App Store</h2>
 <p>The App Store may ask for your password separately, the first time you open your account there or download something. This is normal: the store keeps its own session. Continue with <a href="/app-store/">Download from the App Store</a>.</p>
 
 <h2 id="sign-out">Sign out</h2>
-<p>Open <b>Settings</b>, tap your name, scroll down and tap <b>Sign Out</b>. If the button is gray and says the iPhone must be connected to the Internet, <a href="/troubleshooting/#sign-out">update iDroid</a>.</p>
+<p>Open <b>Settings</b>, tap your name, scroll down and tap <b>Sign Out</b>. If the button is gray and says the iPhone must be connected to the Internet, <a href="/troubleshooting/#sign-out">update Androi</a>.</p>
 
 <h2 id="reset">Start over with a new device identity</h2>
 <p>If sign-in keeps failing, you can delete what iAuth has saved. It then introduces itself to Apple as a new device.</p>
@@ -48,5 +48,5 @@ updated: 2026-12-30
 <p>Or this on Rootless:</p>
 <pre><code>rm -f /var/jb/var/db/idroid-auth/*</code></pre>
 <p>A message that <code>fairplay</code> is a directory is expected.</p></li>
-<li>In iDroid's settings, tap <b>Shut down all instances</b>, open iDroid again and sign in.</li>
+<li>In Androi's settings, tap <b>Shut down all instances</b>, open Androi again and sign in.</li>
 </ol>

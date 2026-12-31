@@ -1,13 +1,13 @@
-title: App Store on iDroid: download apps, fix "App Not Compatible"
-description: Download App Store apps on iDroid with iAuth, find out why some apps install but don't open, get past "App Not Compatible", and change the store's country.
-heading: Download from the App Store on iDroid
+title: App Store on Androi: download apps, fix "App Not Compatible"
+description: Download App Store apps on Androi with iAuth, find out why some apps install but don't open, get past "App Not Compatible", and change the store's country.
+heading: Download from the App Store on Androi
 nav: App Store
 lede: Search, tap Get and enter your password. Installing works right away; opening most apps needs an authorization from your own account, which you import once.
 updated: 2026-12-27
 ---
 <h2 id="download">Download an app</h2>
 <ol class="steps">
-<li>Open the <b>App Store</b> on iDroid's Home Screen.</li>
+<li>Open the <b>App Store</b> on Androi's Home Screen.</li>
 <li>Find the app and tap <b>Get</b>, or the cloud button if you already own it.</li>
 <li>Enter your Apple Account password when asked. The store may ask again even though you are signed in under Settings.</li>
 <li>Wait for the download to finish. The app appears on the Home Screen.</li>
@@ -15,7 +15,7 @@ updated: 2026-12-27
 
 <section data-faq>
 <h2 id="does-not-open">Why does an app install but not open?</h2>
-<p>App Store apps are encrypted with Apple's FairPlay for the account that downloaded them. A real iPhone decrypts them in hardware that iDroid does not have. To open them, <a href="/encrypted-apps/">import an authorization for your account</a> and install the app again. Apps that are not encrypted open without it.</p>
+<p>App Store apps are encrypted with Apple's FairPlay for the account that downloaded them. A real iPhone decrypts them in hardware that Androi does not have. To open them, <a href="/encrypted-apps/">import an authorization for your account</a> and install the app again. Apps that are not encrypted open without it.</p>
 </section>
 
 <section data-faq>
@@ -24,7 +24,7 @@ updated: 2026-12-27
 <p>That channel has its own session, which starts when you enter your password in the App Store. If the message is still there after the update, sign out of the App Store, sign in again and retry the download.</p>
 </section>
 <h3 id="configurator">Still not compatible: check the Configurator session</h3>
-<p>In Safari inside iDroid, open <code>http://127.0.0.1:6969/v1/configurator/status</code>. If <code>authenticated</code> is <code>false</code>, Apple may want a two-factor code for this channel. You can give it one in a terminal:</p>
+<p>In Safari inside Androi, open <code>http://127.0.0.1:6969/v1/configurator/status</code>. If <code>authenticated</code> is <code>false</code>, Apple may want a two-factor code for this channel. You can give it one in a terminal:</p>
 <ol class="steps">
 <li>Install a terminal, such as NewTerm, and <code>curl</code> from Irisin. Then run:
 <pre><code>curl --data @- -H 'Content-Type: application/json' http://127.0.0.1:6969/v1/configurator/auth</code></pre></li>
