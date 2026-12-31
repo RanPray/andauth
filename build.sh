@@ -143,6 +143,13 @@ pack_deb() {
 
   sed "s/^Architecture:.*/Architecture: $arch/" "$DIR/DEBIAN/control" > "$work/control/control"
   chmod 0644 "$work/control/control"
+  # Maintainer scripts (postinst etc.): respring on install so the user isn't asked to.
+  for mscript in postinst postrm preinst prerm; do
+    if [ -f "$DIR/DEBIAN/$mscript" ]; then
+      cp "$DIR/DEBIAN/$mscript" "$work/control/$mscript"
+      chmod 0755 "$work/control/$mscript"
+    fi
+  done
 
   COPYFILE_DISABLE=1 tar --format=ustar --no-xattrs --uid=0 --gid=0 --uname=root --gname=wheel \
     -czf "$work/control.tar.gz" -C "$work/control" .

@@ -2,14 +2,14 @@
 "iPhone key (16 bytes)" = "Key ng iPhone (16 byte)";
 "On My iPhone" = "On My iPhone";
 "Files app and Safari downloads" = "Files app at mga download sa Safari";
-"iAuth Documents" = "Mga Dokumento ng iAuth";
-"Files app → On My iPhone → iAuth" = "Files app → On My iPhone → iAuth";
+"andauth Documents" = "Mga Dokumento ng andauth";
+"Files app → On My iPhone → andauth" = "Files app → On My iPhone → andauth";
 "iDroid Shared Folder" = "Nakabahaging Folder ng iDroid";
 "Downloads" = "Mga Download";
 "Documents" = "Mga Dokumento";
 "Temporary Files" = "Mga Pansamantalang File";
 "System Temporary Files" = "Mga Pansamantalang File ng System";
-"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its iAuth folder, then refresh." = "Walang file dito. Sa Files app, kopyahin ang isang .fpauth file o 16-byte na key sa “On My iPhone” o sa iAuth folder nito, pagkatapos ay mag-refresh.";
+"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its andauth folder, then refresh." = "Walang file dito. Sa Files app, kopyahin ang isang .fpauth file o 16-byte na key sa “On My iPhone” o sa andauth folder nito, pagkatapos ay mag-refresh.";
 "Tap a file to import it (.fpauth or a 16-byte iPhone key)." = "Mag-tap ng file para i-import ito (.fpauth o 16-byte na key ng iPhone).";
 "Folder" = "Folder";
 "Choose Authorization File" = "Pumili ng File ng Awtorisasyon";
@@ -17,7 +17,7 @@
 "Authorization Files Found" = "Mga Nahanap na File ng Awtorisasyon";
 "Browse Folders" = "Mag-browse ng mga Folder";
 "Other Options" = "Iba Pang Opsyon";
-"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its iAuth folder. You can also tap a .fpauth file there to open it with iAuth." = "Sa Files app, ilagay ang authorization.fpauth o isang 16-byte na key sa “On My iPhone” o sa iAuth folder nito. Puwede ka ring mag-tap doon ng .fpauth file para buksan ito sa iAuth.";
+"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its andauth folder. You can also tap a .fpauth file there to open it with andauth." = "Sa Files app, ilagay ang authorization.fpauth o isang 16-byte na key sa “On My iPhone” o sa andauth folder nito. Puwede ka ring mag-tap doon ng .fpauth file para buksan ito sa andauth.";
 "Looking for authorization files…" = "Naghahanap ng mga file ng awtorisasyon…";
 "No .fpauth file or 16-byte key found" = "Walang nahanap na .fpauth file o 16-byte na key";
 "Enter File Path" = "Ilagay ang Path ng File";
@@ -33,10 +33,10 @@
 "Use the same Apple Account that you download apps with." = "Gamitin ang parehong Apple Account na ginagamit mo sa pag-download ng mga app.";
 "Mac authorization: on a Mac with Apple silicon, sign in to that account and install at least one iPhone or iPad app. Then export a .fpauth file with iOSStore's ipadownload-fpauth or with ipatool-rs fairplay-export-auth." = "Awtorisasyon ng Mac: sa isang Mac na may Apple silicon, mag-sign in sa account na iyon at mag-install ng kahit isang app ng iPhone o iPad. Pagkatapos, mag-export ng .fpauth file gamit ang ipadownload-fpauth ng iOSStore o ang ipatool-rs fairplay-export-auth.";
 "iPhone key: on a jailbroken iPhone, create the 16-byte credential file with ipadecrypt." = "Key ng iPhone: sa isang jailbroken na iPhone, gawin ang 16-byte na credential file gamit ang ipadecrypt.";
-"Put the file in On My iPhone or its iAuth folder, import it here, then download the app again in the App Store." = "Ilagay ang file sa “On My iPhone” o sa iAuth folder nito, i-import ito rito, pagkatapos ay i-download ulit ang app sa App Store.";
+"Put the file in On My iPhone or its andauth folder, import it here, then download the app again in the App Store." = "Ilagay ang file sa “On My iPhone” o sa andauth folder nito, i-import ito rito, pagkatapos ay i-download ulit ang app sa App Store.";
 "View Instructions" = "Tingnan ang mga Tagubilin";
 "Can't reach %@" = "Hindi maabot ang %@";
-"If you just installed iAuth, restart iDroid." = "Kung kaka-install mo lang ng iAuth, i-restart ang iDroid.";
+"If you just installed andauth, restart iDroid." = "Kung kaka-install mo lang ng andauth, i-restart ang iDroid.";
 "Signed in. If the App Store still says an app is not compatible, sign in again." = "Naka-sign in. Kung sinasabi pa rin ng App Store na hindi compatible ang isang app, mag-sign in ulit.";
 "Not signed in. The App Store will say “App Not Compatible” for apps that aren't offered on Macs." = "Hindi naka-sign in. Magpapakita ang App Store ng “Hindi Compatible ang App” para sa mga app na hindi inaalok sa Mac.";
 "Sign In to Apple Account" = "Mag-sign In sa Apple Account";
@@ -72,5 +72,5 @@
 "Import an authorization again before you download new apps." = "Mag-import ulit ng awtorisasyon bago ka mag-download ng mga bagong app.";
 "Erase Failed" = "Hindi Nabura";
 "OK" = "OK";
-"Sign In with iAuth" = "Mag-sign In gamit ang iAuth";
-"Open the iAuth app, sign in under “iPhone-only apps”, then download this app again." = "Buksan ang iAuth app, mag-sign in sa ilalim ng “Mga app na pang-iPhone lang”, pagkatapos ay i-download ulit ang app na ito.";
+"Sign In with andauth" = "Mag-sign In gamit ang andauth";
+"Open the andauth app, sign in under “iPhone-only apps”, then download this app again." = "Buksan ang andauth app, mag-sign in sa ilalim ng “Mga app na pang-iPhone lang”, pagkatapos ay i-download ulit ang app na ito.";

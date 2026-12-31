@@ -2903,8 +2903,8 @@ static bool is_in_app_buy_request(id task) {
 }
 
 // "App Not Compatible" is a dead end when all that is missing is the Configurator session. Say so, and
-// where to start one: Apple wants a two-factor code for it, which only the iAuth app can ask for.
-// The iAuth app's own translation of `english`, so the dialog names its section the way the app
+// where to start one: Apple wants a two-factor code for it, which only the andauth app can ask for.
+// The andauth app's own translation of `english`, so the dialog names its section the way the app
 // does. nil if the file can't be read from here or has no such text.
 static NSString* iauth_app_text(NSString* english) {
   static const char* const appPath = idroid_jbpath("/Applications/AppleAuthImporter.app");
@@ -2923,11 +2923,11 @@ static id ask_for_configurator_sign_in(id response) {
   if (![dialog isKindOfClass:[NSDictionary class]]) return response;
   bool chinese = [NSLocale.preferredLanguages.firstObject hasPrefix:@"zh"];
   NSMutableDictionary* pointer = [dialog mutableCopy];
-  NSString* title = @"Sign In with iAuth";
-  NSString* body = @"Open the iAuth app, sign in under “iPhone-only apps”, then download this app again.";
-  pointer[@"message"] = iauth_app_text(title) ?: (chinese ? @"需要在 iAuth 中登录" : title);
+  NSString* title = @"Sign In with andauth";
+  NSString* body = @"Open the andauth app, sign in under “iPhone-only apps”, then download this app again.";
+  pointer[@"message"] = iauth_app_text(title) ?: (chinese ? @"需要在 andauth 中登录" : title);
   pointer[@"explanation"] = iauth_app_text(body)
-      ?: (chinese ? @"请打开 iAuth App，在“仅限 iPhone 的 App”下登录，然后重新下载此 App。" : body);
+      ?: (chinese ? @"请打开 andauth App，在“仅限 iPhone 的 App”下登录，然后重新下载此 App。" : body);
   NSMutableDictionary* copy = [(NSDictionary*)response mutableCopy];
   copy[@"dialog"] = pointer;
   return copy;
@@ -3004,7 +3004,7 @@ static void adopt_configurator_reply(id task, NSData* data, NSDictionary* reply,
 }
 
 // What to answer once the purchase that ended in a server error is repeated: the app, or, when only
-// the Configurator session is missing, the pointer to the iAuth app. nil if there is neither.
+// the Configurator session is missing, the pointer to the andauth app. nil if there is neither.
 static NSDictionary* answer_for_redownload(uint64_t itemId, uint64_t dsid, NSString* host, NSString* sf,
                                            NSString* xtok, NSString* cookieRaw) {
   for (int attempt = 0; attempt < 2; ++attempt) {
@@ -3354,7 +3354,7 @@ static void hook_purchase_proto_handle(id self, SEL _cmd, id task, id metrics, i
               }
               id answer = origDecoded;
               if (isIncompat && configurator_signed_out()) {
-                logf("Configurator session missing: pointing the dialog to the iAuth app");
+                logf("Configurator session missing: pointing the dialog to the andauth app");
                 answer = ask_for_configurator_sign_in(origDecoded);
               }
               if (orig_purchase_proto_handle) {
@@ -4738,7 +4738,7 @@ static id<IDroidZipPromise> dd_start_home_progress(id dlTask, uint64_t total) {
   }
   // One from an earlier attempt may hold data already: leave it alone.
   if ([(id<IDroidInstallCoordinator>)coordinator hasAppAssetPromise]) return nil;
-  id<IDroidZipPromise> promise = [(id<IDroidZipPromise>)[cls alloc] initWithName:@"iAuth download"
+  id<IDroidZipPromise> promise = [(id<IDroidZipPromise>)[cls alloc] initWithName:@"andauth download"
                                                                           client:kClientAppStore
                                                              streamingZipOptions:@{}
                                                                      archiveSize:total
@@ -5086,7 +5086,7 @@ static NSError* dd_prepare_app_download(id self) {
                                              code:code
                                          userInfo:@{
                                            NSLocalizedDescriptionKey: [NSString stringWithFormat:
-                                               @"iAuth FairPlay download failed (%@)", fpErr ?: @"unknown"]
+                                               @"andauth FairPlay download failed (%@)", fpErr ?: @"unknown"]
                                          }];
           } else {
             logf("FairPlay asset unavailable item=%llu (%s); keeping the original download path",

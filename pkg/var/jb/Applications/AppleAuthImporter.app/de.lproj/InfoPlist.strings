@@ -1,1 +1,1 @@
-"NSLocalNetworkUsageDescription" = "Verbindet sich mit den iAuth-Diensten auf diesem Gerät, um dich anzumelden und Autorisierungsdateien zu importieren.";
+"NSLocalNetworkUsageDescription" = "Verbindet sich mit den andauth-Diensten auf diesem Gerät, um dich anzumelden und Autorisierungsdateien zu importieren.";

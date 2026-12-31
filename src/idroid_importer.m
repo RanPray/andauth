@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// iAuth authorization importer: a small standalone UIKit app in
+// andauth authorization importer: a small standalone UIKit app in
 // the bootstrap's /Applications.  It lets the user pick a FairPlay authorization file
 // (.fpauth or 16-byte credential) via an in-process file browser (or "Open in
-// iAuth" from Files) and POSTs the bytes to the idroid-fairplayd loopback API
+// andauth" from Files) and POSTs the bytes to the idroid-fairplayd loopback API
 // (127.0.0.1:6968); the root daemon owns the private key files and the actual
 // decryption.  Using an in-process browser avoids UIDocumentPickerViewController
 // hanging on a full-screen blank remote scene when iDroid's fileproviderd/bird
@@ -36,7 +36,7 @@ static NSString *IDroidText(NSString *english) {
 
 static NSString *IDroidUnreachableText(NSString *service) {
   return [NSString stringWithFormat:@"%@\n%@", [NSString stringWithFormat:IDroidText(@"Can't reach %@"), service],
-                                    IDroidText(@"If you just installed iAuth, restart iDroid.")];
+                                    IDroidText(@"If you just installed andauth, restart iDroid.")];
 }
 
 static NSString *IDroidNotRunningText(NSString *service) {
@@ -240,7 +240,7 @@ static NSArray<IDroidBrowseLocation *> *IDroidDiscoverLocations(void) {
   }
 
   NSString *appDocs = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
-  addLocation(IDroidText(@"iAuth Documents"), IDroidText(@"Files app → On My iPhone → iAuth"), appDocs, @"folder.badge.person.crop", YES, NO);
+  addLocation(IDroidText(@"andauth Documents"), IDroidText(@"Files app → On My iPhone → andauth"), appDocs, @"folder.badge.person.crop", YES, NO);
   addLocation(IDroidText(@"iDroid Shared Folder"), @"/var/mobile/Media/iDroidShare", @"/private/var/mobile/Media/iDroidShare",
               @"arrow.left.arrow.right.square", NO, NO);
   addLocation(IDroidText(@"Downloads"), @"/var/mobile/Downloads", @"/private/var/mobile/Downloads", @"arrow.down.circle", NO, NO);
@@ -454,7 +454,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
   (void)tableView;
   (void)section;
   if (self.entries.count == 0) {
-    return IDroidText(@"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its iAuth folder, then refresh.");
+    return IDroidText(@"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its andauth folder, then refresh.");
   }
   return IDroidText(@"Tap a file to import it (.fpauth or a 16-byte iPhone key).");
 }
@@ -594,7 +594,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
   (void)tableView;
   if (section == 0 && self.candidates.count == 0) {
-    return IDroidText(@"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its iAuth folder. You can also tap a .fpauth file there to open it with iAuth.");
+    return IDroidText(@"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its andauth folder. You can also tap a .fpauth file there to open it with andauth.");
   }
   return nil;
 }
@@ -742,7 +742,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
 - (instancetype)init {
   self = [super initWithNibName:nil bundle:nil];
   if (self) {
-    self.title = @"iAuth";
+    self.title = @"andauth";
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(applicationDidBecomeActive:)
                                                  name:UIApplicationDidBecomeActiveNotification
@@ -853,7 +853,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
     IDroidText(@"Use the same Apple Account that you download apps with."),
     IDroidText(@"Mac authorization: on a Mac with Apple silicon, sign in to that account and install at least one iPhone or iPad app. Then export a .fpauth file with iOSStore's ipadownload-fpauth or with ipatool-rs fairplay-export-auth."),
     IDroidText(@"iPhone key: on a jailbroken iPhone, create the 16-byte credential file with ipadecrypt."),
-    IDroidText(@"Put the file in On My iPhone or its iAuth folder, import it here, then download the app again in the App Store."),
+    IDroidText(@"Put the file in On My iPhone or its andauth folder, import it here, then download the app again in the App Store."),
   ] componentsJoinedByString:@"\n\n"];
   UILabel *helpLabel = IDroidMakeLabel(help, [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote],
                                        [UIColor secondaryLabelColor]);
@@ -1109,7 +1109,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
               if (error || status != 200 || !json) {
                 self.available = NO;
                 self.statusLabel.text = [NSString stringWithFormat:IDroidText(@"Can't reach %@"), @"idroid-fairplayd"];
-                NSString *hint = IDroidText(@"If you just installed iAuth, restart iDroid.");
+                NSString *hint = IDroidText(@"If you just installed andauth, restart iDroid.");
                 NSString *reason = error.localizedDescription;
                 self.detailLabel.text = reason ? [NSString stringWithFormat:@"%@\n%@", reason, hint] : hint;
                 [self updateControls];
@@ -1279,7 +1279,7 @@ typedef void (^IDroidFilePickHandler)(NSURL *url);
 }
 
 - (void)openDocs {
-  NSURL *url = [NSURL URLWithString:@"https://github.com/tiann/iauth/blob/main/README.md"];
+  NSURL *url = [NSURL URLWithString:@"https://github.com/RanPray/andauth/blob/main/README.md"];
   if (url) [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
 }
 

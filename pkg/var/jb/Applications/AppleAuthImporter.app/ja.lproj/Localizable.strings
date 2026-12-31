@@ -2,14 +2,14 @@
 "iPhone key (16 bytes)" = "iPhoneのキー（16バイト）";
 "On My iPhone" = "このiPhone内";
 "Files app and Safari downloads" = "“ファイル”AppとSafariのダウンロード";
-"iAuth Documents" = "iAuthの書類";
-"Files app → On My iPhone → iAuth" = "“ファイル”App → このiPhone内 → iAuth";
+"andauth Documents" = "andauthの書類";
+"Files app → On My iPhone → andauth" = "“ファイル”App → このiPhone内 → andauth";
 "iDroid Shared Folder" = "iDroid共有フォルダ";
 "Downloads" = "ダウンロード";
 "Documents" = "書類";
 "Temporary Files" = "一時ファイル";
 "System Temporary Files" = "システムの一時ファイル";
-"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its iAuth folder, then refresh." = "ファイルがありません。“ファイル”Appで.fpauthファイルまたは16バイトのキーを“このiPhone内”またはその中のiAuthフォルダにコピーしてから、更新してください。";
+"No files here. In the Files app, copy a .fpauth file or a 16-byte key to On My iPhone or its andauth folder, then refresh." = "ファイルがありません。“ファイル”Appで.fpauthファイルまたは16バイトのキーを“このiPhone内”またはその中のandauthフォルダにコピーしてから、更新してください。";
 "Tap a file to import it (.fpauth or a 16-byte iPhone key)." = "ファイルをタップすると読み込みます（.fpauthまたは16バイトのiPhoneのキー）。";
 "Folder" = "フォルダ";
 "Choose Authorization File" = "認証ファイルを選択";
@@ -17,7 +17,7 @@
 "Authorization Files Found" = "見つかった認証ファイル";
 "Browse Folders" = "フォルダをブラウズ";
 "Other Options" = "その他のオプション";
-"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its iAuth folder. You can also tap a .fpauth file there to open it with iAuth." = "“ファイル”Appでauthorization.fpauthまたは16バイトのキーを“このiPhone内”またはその中のiAuthフォルダに入れてください。そこで.fpauthファイルをタップしてiAuthで開くこともできます。";
+"In the Files app, put authorization.fpauth or a 16-byte key in On My iPhone or its andauth folder. You can also tap a .fpauth file there to open it with andauth." = "“ファイル”Appでauthorization.fpauthまたは16バイトのキーを“このiPhone内”またはその中のandauthフォルダに入れてください。そこで.fpauthファイルをタップしてandauthで開くこともできます。";
 "Looking for authorization files…" = "認証ファイルを検索中…";
 "No .fpauth file or 16-byte key found" = ".fpauthファイルまたは16バイトのキーが見つかりません";
 "Enter File Path" = "ファイルパスを入力";
@@ -33,10 +33,10 @@
 "Use the same Apple Account that you download apps with." = "Appのダウンロードに使用しているものと同じApple Accountを使用してください。";
 "Mac authorization: on a Mac with Apple silicon, sign in to that account and install at least one iPhone or iPad app. Then export a .fpauth file with iOSStore's ipadownload-fpauth or with ipatool-rs fairplay-export-auth." = "Macの認証: Appleシリコン搭載Macで同じアカウントにサインインし、iPhoneまたはiPad用のAppを1つ以上インストールします。その後、iOSStoreのipadownload-fpauthまたはipatool-rs fairplay-export-authで.fpauthファイルを書き出します。";
 "iPhone key: on a jailbroken iPhone, create the 16-byte credential file with ipadecrypt." = "iPhoneのキー: 脱獄済みのiPhoneで、ipadecryptを使って16バイトのcredentialファイルを作成します。";
-"Put the file in On My iPhone or its iAuth folder, import it here, then download the app again in the App Store." = "ファイルを“このiPhone内”またはその中のiAuthフォルダに入れ、ここで読み込んでから、App StoreでAppをもう一度ダウンロードしてください。";
+"Put the file in On My iPhone or its andauth folder, import it here, then download the app again in the App Store." = "ファイルを“このiPhone内”またはその中のandauthフォルダに入れ、ここで読み込んでから、App StoreでAppをもう一度ダウンロードしてください。";
 "View Instructions" = "使用方法を表示";
 "Can't reach %@" = "%@に接続できません";
-"If you just installed iAuth, restart iDroid." = "iAuthをインストールした直後の場合は、iDroidを再起動してください。";
+"If you just installed andauth, restart iDroid." = "andauthをインストールした直後の場合は、iDroidを再起動してください。";
 "Signed in. If the App Store still says an app is not compatible, sign in again." = "サインイン済みです。それでもApp StoreにAppの互換性がないと表示される場合は、もう一度サインインしてください。";
 "Not signed in. The App Store will say “App Not Compatible” for apps that aren't offered on Macs." = "サインインしていません。Mac向けに提供されていないAppでは、App Storeに互換性がないと表示されます。";
 "Sign In to Apple Account" = "Apple Accountにサインイン";
@@ -72,5 +72,5 @@
 "Import an authorization again before you download new apps." = "新しいAppをダウンロードする前に、もう一度認証を読み込んでください。";
 "Erase Failed" = "消去できませんでした";
 "OK" = "OK";
-"Sign In with iAuth" = "iAuthでサインイン";
-"Open the iAuth app, sign in under “iPhone-only apps”, then download this app again." = "iAuth Appを開き、“iPhone専用App”でサインインしてから、このAppをもう一度ダウンロードしてください。";
+"Sign In with andauth" = "andauthでサインイン";
+"Open the andauth app, sign in under “iPhone-only apps”, then download this app again." = "andauth Appを開き、“iPhone専用App”でサインインしてから、このAppをもう一度ダウンロードしてください。";

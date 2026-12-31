@@ -1,0 +1,15 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Reload tweak injection and respring automatically so the user doesn't have to.
+set -e
+if [ "$1" = configure ] || [ "$1" = install ] || [ "$1" = upgrade ] || [ -z "$1" ]; then
+  # ElleKit reload if present, then respring. Paths differ rootless vs RootHide; try both.
+  for ek in /var/jb/usr/bin/ellekitctl /usr/bin/ellekitctl; do
+    [ -x "$ek" ] && "$ek" reload 2>/dev/null || true
+  done
+  for sb in /var/jb/usr/bin/sbreload /usr/bin/sbreload; do
+    if [ -x "$sb" ]; then "$sb" 2>/dev/null && exit 0 || true; fi
+  done
+  killall -9 SpringBoard 2>/dev/null || true
+fi
+exit 0
