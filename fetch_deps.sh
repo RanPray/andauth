@@ -53,6 +53,19 @@ else
 fi
 
 fetch_git_sha "$DEPS/iOSStore" "$IOSSTORE_URL" "$IOSSTORE_SHA" "iOSStore"
+
+# iOSStore uses std::from_chars / std::to_chars for doubles, which this Xcode's libc++ marks as
+# introduced in iOS 26; that breaks the iOS 18.0 build (idroid-nacd / idroid-fairplayd). The patch
+# replaces those three floating-point conversions with strtod / snprintf, which are in libSystem on
+# every iOS. Kept here per AGENTS.md: third-party changes live in patches/, not edited in deps/.
+STORE_PATCH="$DIR/patches/iosstore-charconv-ios18.patch"
+if git -C "$DEPS/iOSStore" apply --reverse --check "$STORE_PATCH" 2>/dev/null; then
+  echo "==> iOSStore charconv patch already applied"
+else
+  echo "==> Applying patches/iosstore-charconv-ios18.patch..."
+  git -C "$DEPS/iOSStore" apply --check "$STORE_PATCH"
+  git -C "$DEPS/iOSStore" apply "$STORE_PATCH"
+fi
 fetch_git_sha "$DEPS/unicorn-2.1.1" "$UNICORN_URL" "$UNICORN_SHA" "unicorn-2.1.1"
 
 MBED_DIR="$DEPS/mbedtls-${MBEDTLS_VER}"

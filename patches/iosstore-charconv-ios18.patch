@@ -1,0 +1,116 @@
+diff --git a/app/src/main/cpp/core/fmt.cpp b/app/src/main/cpp/core/fmt.cpp
+index c0b4243..f5f28ab 100644
+--- a/app/src/main/cpp/core/fmt.cpp
++++ b/app/src/main/cpp/core/fmt.cpp
+@@ -3,6 +3,23 @@
+ #include <charconv>
+ #include <cmath>
+ #include <cstdio>
++#include <cstdlib>
++
++namespace {
++// libc++ floating-point to_chars is unavailable before iOS 26. Produce the shortest decimal that
++// round-trips, via snprintf (always in libSystem): try increasing precision until strtod gives back
++// the same value. conv is 'g' (general) or 'e' (scientific).
++int ipa_shortest(char* buf, size_t cap, double v, char conv) {
++    char fmt[8];
++    for (int p = 1; p <= 17; ++p) {
++        std::snprintf(fmt, sizeof fmt, "%%.%d%c", p, conv);
++        int n = std::snprintf(buf, cap, fmt, v);
++        if (n <= 0 || static_cast<size_t>(n) >= cap) continue;
++        if (std::strtod(buf, nullptr) == v) return n;
++    }
++    return std::snprintf(buf, cap, conv == 'e' ? "%.17e" : "%.17g", v);
++}
++}  // namespace
+ 
+ namespace ipa::fmt_detail {
+ namespace {
+@@ -85,13 +102,8 @@ void format_double(std::string& out, double value, const Spec& spec) {
+         }
+     }
+     char buf[64];
+-    auto [end, ec] = std::to_chars(buf, buf + sizeof buf, value);
+-    if (ec == std::errc()) {
+-        out.append(buf, size_t(end - buf));
+-    } else {
+-        int n = std::snprintf(buf, sizeof buf, "%.17g", value);
+-        if (n > 0) out.append(buf, std::min(size_t(n), sizeof buf - 1));
+-    }
++    int n = ipa_shortest(buf, sizeof buf, value, 'g');
++    if (n > 0) out.append(buf, std::min(size_t(n), sizeof buf - 1));
+ }
+ 
+ void append_arg(std::string& out, const FmtArg& arg, const Spec& spec) {
+@@ -155,13 +167,13 @@ namespace ipa {
+ DecimalParts decompose_double(double positive_finite) {
+     DecimalParts out;
+     char buf[64];
+-    auto [end, ec] = std::to_chars(buf, buf + sizeof buf, positive_finite, std::chars_format::scientific);
+-    if (ec != std::errc{} || end == buf) {
++    int blen = ipa_shortest(buf, sizeof buf, positive_finite, 'e');
++    if (blen <= 0) {
+         out.digits[0] = '0';
+         out.count = 1;
+         return out;
+     }
+-    std::string_view text(buf, size_t(end - buf));
++    std::string_view text(buf, size_t(blen));
+     size_t e = text.find_first_of("eE");
+     std::string_view mantissa = e == std::string_view::npos ? text : text.substr(0, e);
+     if (e != std::string_view::npos) {
+diff --git a/app/src/main/cpp/core/plist.cpp b/app/src/main/cpp/core/plist.cpp
+index 0f7cd71..394181b 100644
+--- a/app/src/main/cpp/core/plist.cpp
++++ b/app/src/main/cpp/core/plist.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include <algorithm>
+ #include <charconv>
++#include <cstdlib>
+ #include <cmath>
+ #include <cstring>
+ #include "core/fmt.h"
+@@ -419,34 +420,14 @@ std::optional<double> parse_rust_f64(std::string_view s) {
+         if (exp_digits == 0) return std::nullopt;
+     }
+     if (i != s.size()) return std::nullopt;
+-    double value = 0;
+-    auto result = std::from_chars(s.data(), s.data() + s.size(), value, std::chars_format::general);
+-    if (result.ec == std::errc::result_out_of_range) {
+-        // Overflow -> infinity, underflow -> zero (Rust saturates).
+-        bool overflow;
+-        size_t first_nonzero = s.find_first_of("123456789");
+-        if (first_nonzero == std::string_view::npos || first_nonzero >= mantissa_end) {
+-            overflow = false;
+-        } else {
+-            int64_t point = int64_t(s.find('.') < mantissa_end ? s.find('.') : mantissa_end);
+-            int64_t magnitude = int64_t(first_nonzero) < point ? point - int64_t(first_nonzero) - 1
+-                                                                : point - int64_t(first_nonzero);
+-            int64_t exponent = 0;
+-            if (mantissa_end < s.size()) {
+-                std::string_view exp_text = s.substr(mantissa_end + 1);
+-                bool exp_negative = !exp_text.empty() && exp_text[0] == '-';
+-                if (!exp_text.empty() && (exp_text[0] == '+' || exp_text[0] == '-')) exp_text.remove_prefix(1);
+-                for (char c : exp_text) {
+-                    exponent = std::min<int64_t>(exponent * 10 + (c - '0'), 1'000'000'000);
+-                }
+-                if (exp_negative) exponent = -exponent;
+-            }
+-            overflow = magnitude + exponent > 0;
+-        }
+-        value = overflow ? std::numeric_limits<double>::infinity() : 0.0;
+-    } else if (result.ec != std::errc() || result.ptr != s.data() + s.size()) {
+-        return std::nullopt;
+-    }
++    // libc++ floating-point from_chars is unavailable before iOS 26; strtod is in libSystem on
++    // every iOS. The grammar above validated s (digits, one '.', one exponent), so strtod consumes
++    // all of it. strtod already saturates like Rust: overflow -> +/-HUGE_VAL (inf), underflow -> 0.
++    (void)mantissa_end;
++    std::string buf(s);
++    char* endp = nullptr;
++    double value = std::strtod(buf.c_str(), &endp);
++    if (endp != buf.c_str() + buf.size()) return std::nullopt;
+     return negative ? -value : value;
+ }
+ 

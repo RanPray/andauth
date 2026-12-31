@@ -11,6 +11,10 @@ version are:
   iOS 27.2.1. A lower deployment target still runs on newer iOS. The Objective-C hooks look up
   classes and selectors at run time, so a hook whose iOS 27 class is absent on 18.7.2 is simply
   not installed.
+- **iOSStore charconv patch** (`patches/iosstore-charconv-ios18.patch`): upstream iOSStore parses and
+  formats doubles with `std::from_chars`/`std::to_chars`, which this SDK's libc++ marks as introduced
+  in iOS 26; at the iOS 18.0 target that fails to compile (and the symbols are absent on iOS 18
+  anyway). The patch uses `strtod`/`snprintf` instead, which are in libSystem on every iOS.
 - **CI: `.github/workflows/ios.yml`** dumps the Objective-C class/method layout of the hooked
   programs and frameworks for both iOS 18.7.2 and 27.3 (artifacts `classes-*`), to check each
   hook against the classes that version actually ships. Nothing of Apple's is committed.
