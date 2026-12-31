@@ -18,7 +18,9 @@ version are:
 - **CI: `.github/workflows/ios.yml`** dumps the Objective-C class/method layout of the hooked
   programs and frameworks for both iOS 18.7.2 and 27.3 (artifacts `classes-*`), to check each
   hook against the classes that version actually ships. Nothing of Apple's is committed.
-- **No publishing to upstream's package source.** `release.yml` no longer republishes to
-  `iauth.cc`; `sileo-repo.yml` is removed.
+- **Download site / APT repo publishes to this repo's own GitHub Pages** (`sileo-repo.yml`), not to
+  upstream's `iauth.cc`. `actions/configure-pages` sets the URL automatically (e.g.
+  `https://ranpray.github.io/andauth/`). The `site/` text and depiction still carry upstream's
+  wording and are a follow-up to rebrand.
 
 Upstream copyright, `LICENSE`, and third-party credits are kept unchanged.
