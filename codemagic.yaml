@@ -1,0 +1,51 @@
+# Codemagic: free macOS (Mac mini M2, 500 build-min/month, no card) to build the .deb
+# when GitHub's macOS runners are queued. Setup: sign up at codemagic.io with GitHub,
+# add the andauth app, pick this workflow, Start build. Grab the .deb from the build's
+# Artifacts. Optional: add an env var GITHUB_TOKEN (contents:write) in a Codemagic env
+# group named "github" so the build also cuts the GitHub Release (APT repo auto-updates).
+workflows:
+  build-deb:
+    name: Build .deb (macOS)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      groups:
+        - github   # optional: holds GITHUB_TOKEN; remove this line if you don't create it
+    scripts:
+      - name: Install cmake & ninja
+        script: |
+          command -v cmake >/dev/null || brew install cmake
+          command -v ninja >/dev/null || brew install ninja
+      - name: Build .deb
+        script: ./build.sh
+      - name: Verify architectures
+        script: |
+          P=out/payload
+          for pair in "usr/libexec/idroid-nacd:arm64" "usr/libexec/idroid-fairplayd:arm64" \
+                      "usr/libexec/idroid-anisetted:arm64e" "usr/lib/TweakInject/AuthCompat.dylib:arm64e" \
+                      "usr/libexec/idroid-auth-selftest:arm64e" "Applications/AppleAuthImporter.app/AppleAuthImporter:arm64e"; do
+            f="$P/${pair%:*}"; want="${pair##*:}"; got="$(lipo -archs "$f")"
+            echo "$f -> $got"; [ "$got" = "$want" ] || { echo "arch mismatch: $f want $want got $got" >&2; exit 1; }
+          done
+      - name: Publish GitHub Release (optional)
+        script: |
+          set -eu
+          if [ -z "${GITHUB_TOKEN:-}" ]; then
+            echo "No GITHUB_TOKEN; skipping Release. Download the .deb from Artifacts."
+            exit 0
+          fi
+          command -v gh >/dev/null || brew install gh
+          VERSION="$(sed -n 's/^Version:[[:space:]]*//p' DEBIAN/control | head -n1)"
+          TAG="v${VERSION}"
+          RH="out/dev.idroid.ext.appleauth_${VERSION}_iphoneos-arm64e.deb"
+          RL="out/dev.idroid.ext.appleauth_${VERSION}_iphoneos-arm64.deb"
+          export GH_TOKEN="$GITHUB_TOKEN"
+          REPO="${CM_REPO_SLUG:-RanPray/andauth}"
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --target "${CM_COMMIT:-main}" --title "$TAG" \
+              --notes "Androi Apple Auth $TAG. Install via Irisin source https://ranpray.github.io/andauth/ or sideload the .deb." || true
+          fi
+          gh release upload "$TAG" "$RH" "$RL" -R "$REPO" --clobber
+    artifacts:
+      - out/*.deb
