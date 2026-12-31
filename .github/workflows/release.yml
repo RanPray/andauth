@@ -22,7 +22,13 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-13
+    # Race the macOS runner pools: whichever OS gets a runner first finishes first.
+    # fail-fast is off so a slow/again-queued leg never cancels the winner.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-13, macos-14, macos-15]
+    runs-on: ${{ matrix.os }}
     outputs:
       version: ${{ steps.meta.outputs.version }}
       tag: ${{ steps.meta.outputs.tag }}
@@ -130,7 +136,7 @@ jobs:
       - name: Upload .deb build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: dev.idroid.ext.appleauth_${{ steps.meta.outputs.version }}
+          name: dev.idroid.ext.appleauth_${{ steps.meta.outputs.version }}_${{ matrix.os }}
           path: out/*.deb
 
       - name: Create or update GitHub Release
@@ -145,21 +151,17 @@ jobs:
           ROOTHIDE_SHA256="$(shasum -a 256 "$ROOTHIDE" | awk '{print $1}')"
           ROOTLESS_SHA256="$(shasum -a 256 "$ROOTLESS" | awk '{print $1}')"
 
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; updating assets..."
-            gh release upload "$TAG" "$ROOTHIDE" "$ROOTLESS" --clobber
-          else
-            EXTRA_ARGS=""
-            if [ "${{ inputs.prerelease }}" = "true" ]; then
-              EXTRA_ARGS="--prerelease"
-            fi
-            NOTES="$(cat <<EOF
-          ## iDroid Apple Auth ${TAG}
+          EXTRA_ARGS=""
+          if [ "${{ inputs.prerelease }}" = "true" ]; then
+            EXTRA_ARGS="--prerelease"
+          fi
+          NOTES="$(cat <<EOF
+          ## Androi Apple Auth ${TAG}
 
-          Standalone Apple Account, iCloud (with 2FA), and App Store compatibility package (\`dev.idroid.ext.appleauth\`) for **iDroid**.
+          Standalone Apple Account, iCloud (with 2FA), and App Store compatibility package (\`dev.idroid.ext.appleauth\`) for **Androi**.
 
-          - **Install**: Add the source \`https://iauth.cc/\` in Irisin, install **iDroid Apple Auth**, and **restart iDroid**. ElleKit is installed with it.
-          - **Manual install**: Download the \`.deb\` for your package environment, open it in Irisin, and **restart iDroid**
+          - **Install**: Add the source \`https://ranpray.github.io/andauth/\` in Irisin, install **Androi Apple Auth**, and **restart Androi**. ElleKit is installed with it.
+          - **Manual install**: Download the \`.deb\` for your package environment, open it in Irisin, and **restart Androi**
 
           | Package environment | File | SHA-256 |
           | --- | --- | --- |
@@ -167,13 +169,17 @@ jobs:
           | Rootless | \`${ROOTLESS#out/}\` | \`${ROOTLESS_SHA256}\` |
           EOF
           )"
-            gh release create "$TAG" "$ROOTHIDE" "$ROOTLESS" \
+          # Matrix legs race here: the first creates the release, the rest clobber the same
+          # (identical) assets. `|| true` swallows the loser's "already exists" create.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
               --target "${{ github.sha }}" \
               --title "$TAG" \
               --notes "$NOTES" \
               --generate-notes \
-              $EXTRA_ARGS
+              $EXTRA_ARGS || true
           fi
+          gh release upload "$TAG" "$ROOTHIDE" "$ROOTLESS" --clobber
 
   publish-sileo:
     needs: build
