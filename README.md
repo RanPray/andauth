@@ -1,6 +1,11 @@
-# Apple Account, iCloud & App Store Compatibility for iDroid
+# andauth — Apple Account, iCloud & App Store for Androi
 
-`dev.idroid.ext.appleauth` is an add-on `.deb` package for **iDroid** (`iOS 27.2.1` on arm64 Android) that enables standalone Apple Account, iCloud, and App Store support directly on device—with no tethered Mac required.
+> **andauth is a modified version of [tiann/iauth](https://github.com/tiann/iauth)** (GPL-3.0-or-later),
+> changed to run in [Androi](https://github.com/RanPray/Androi) on **iOS 18.7.2** (iPhone XR) and
+> **iOS 27.2.1–27.3** (iPhone 18 Pro) in addition to iDroid's iOS 27.2.1. See [MODIFICATIONS.md](MODIFICATIONS.md)
+> for what differs from upstream. Androi itself is not modified by this package.
+
+`dev.idroid.ext.appleauth` is an add-on `.deb` package that enables standalone Apple Account, iCloud, and App Store support directly on device—with no tethered Mac required. It gives the signed-in iCloud/Apple Account the App Store uses to download and update apps without error, alongside Sileo for tweaks.
 
 **Step-by-step guides and troubleshooting:** [iauth.cc](https://iauth.cc/) · [中文教程](https://iauth.cc/zh/)
 
@@ -28,7 +33,7 @@
 
 ## Requirements
 
-- **iDroid** running `iOS 27.2.1` (`24B156`, `iPhone14,7`) on an arm64 Android device, version `0.13.0` or later (or beta `0.12.0-408`+). Earlier versions used Sileo and an environment that current iDroid no longer starts; see [After an iDroid update](https://iauth.cc/troubleshooting/#after-update).
+- **Androi** (iOS 18.7.2 on iPhone XR, or iOS 27.2.1–27.3 on iPhone 18 Pro) or **iDroid** (iOS 27.2.1) on an arm64 Android device, version `0.13.0` or later (or beta `0.12.0-408`+). Earlier versions used Sileo and an environment that current iDroid no longer starts; see [After an iDroid update](https://iauth.cc/troubleshooting/#after-update).
 - In iDroid's settings on the Android side (long-press the iDroid icon → **Settings** → **Device** → **Package environment**), a bootstrap installed with **Install Bootstrap…** and **Enable tweak injection** turned on. Without tweak injection the package installs but iOS never loads its hooks.
 - [ElleKit](https://github.com/owngoal-dev/ellekit), which loads the hooks. `https://iauth.cc/` indexes the official upstream ElleKit builds (from `https://apt.owngoal.dev` for RootHide and `https://ellekit.space` for Rootless), so adding `https://iauth.cc/` in Irisin installs both together. If installing a `.deb` manually without the repo, add `https://apt.owngoal.dev` (RootHide) or `https://ellekit.space` (Rootless) in Irisin and install ElleKit first.
 - Internet access on the device (the first iCloud sign-in downloads ~55 MB from Apple's official CDN once to initialize on-device qualification and caches it locally).

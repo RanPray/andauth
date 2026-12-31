@@ -11,13 +11,9 @@ BUILD="$DIR/build/deps"
 SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
 SDK_VER="$(xcrun --sdk iphoneos --show-sdk-version)"
 SDK_MAJOR="${SDK_VER%%.*}"
-if [ -z "${IOS_MIN_VER:-}" ]; then
-  if [ "$SDK_MAJOR" -ge 27 ] 2>/dev/null; then
-    IOS_MIN_VER="27.0"
-  else
-    IOS_MIN_VER="${SDK_MAJOR}.0"
-  fi
-fi
+# iOS 18.0 so the binaries load on iOS 18.7.2 (iPhone XR) as well as iOS 27.3 (iPhone 18 Pro)
+# in Androi. iDroid's own 27.2.1 is covered too. A lower deployment target still runs on newer iOS.
+IOS_MIN_VER="${IOS_MIN_VER:-18.0}"
 CC="$(xcrun --sdk iphoneos -f clang)"
 CXX="$(xcrun --sdk iphoneos -f clang++)"
 AR="$(xcrun --sdk iphoneos -f ar)"
