@@ -183,10 +183,19 @@ void logf(const char* fmt, ...) {
 bool hook_method(const char* cls_name, const char* sel_name, bool is_class_method,
                  IMP replacement, IMP* orig_out) {
   Class cls = objc_getClass(cls_name);
-  if (!cls) return false;
+  if (!cls) {
+    // A hook that doesn't attach is the usual cause of an otherwise-"unknown" sign-in
+    // failure when the runtime's classes differ from what these hooks expect (e.g. an
+    // iOS 18 device vs the iOS 27 names). Record the miss so the cause is visible.
+    logf("hook MISS: class %s not found", cls_name);
+    return false;
+  }
   SEL sel = sel_registerName(sel_name);
   Method m = is_class_method ? class_getClassMethod(cls, sel) : class_getInstanceMethod(cls, sel);
-  if (!m) return false;
+  if (!m) {
+    logf("hook MISS: %s has no %s method %s", cls_name, is_class_method ? "class" : "instance", sel_name);
+    return false;
+  }
   IMP cur = method_getImplementation(m);
   if (cur == replacement) return false;
   IMP prev = method_setImplementation(m, replacement);
